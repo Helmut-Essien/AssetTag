@@ -2,18 +2,18 @@
 
 ## Project Overview
 
-**AssetTag** is a full-stack .NET 9 asset management system built for Methodist University Ghana. It provides enterprise-grade asset lifecycle tracking — from procurement through depreciation to disposal — with a web frontend (Razor Pages), REST API (ASP.NET Core), and an Android mobile client (.NET MAUI) with offline-first sync.
+**AssetTag** is a full-stack .NET 10 asset management system built for Methodist University Ghana. It provides enterprise-grade asset lifecycle tracking — from procurement through depreciation to disposal — with a web frontend (Razor Pages), REST API (ASP.NET Core), and an Android mobile client (.NET MAUI) with offline-first sync.
 
 ### Tech Stack
 
 | Area | Technology |
 |---|---|
-| Framework | .NET 9 (C# 13) |
-| API | ASP.NET Core 9 Web API |
+| Framework | .NET 10 (C# 14) |
+| API | ASP.NET Core 10 Web API |
 | Frontend | Razor Pages, Bootstrap 5, Chart.js |
 | Mobile | .NET MAUI (Android only), CommunityToolkit.Mvvm, Syncfusion |
 | Database | SQL Server (prod/dev), SQLite (mobile) |
-| ORM | Entity Framework Core 9 |
+| ORM | Entity Framework Core 10 |
 | Auth | JWT + ASP.NET Identity, refresh tokens |
 | AI | Groq API (llama-3.3-70b) for natural-language → SQL |
 | Icons | Material Icons (`AathifMahir.Maui.MauiIcons.Material`) |
@@ -24,7 +24,7 @@
 | Project | Type | Role |
 |---|---|---|
 | `Shared/` | Class Library | DTOs, Models, Constants — referenced by all |
-| `AssetTag/` | ASP.NET Core 9 Web API | Backend REST API |
+| `AssetTag/` | ASP.NET Core 10 Web API | Backend REST API |
 | `Portal/` | Razor Pages | Web frontend (calls API over HTTP) |
 | `MobileApp/` | .NET MAUI (Android) | Mobile client with offline sync |
 | `MobileData/` | Class Library | Mobile local SQLite via EF Core |
@@ -67,7 +67,7 @@ There are **no test projects** and **no lint/format commands** configured.
 - **Deleted item tracking:** `ApplicationDbContext.SaveChangesAsync` automatically creates `DeletedItem` records for mobile sync. Do not bypass this without understanding the sync pipeline.
 - **JWT auth logging:** `Program.cs` wires up extremely verbose JWT event logging (OnTokenValidated, OnChallenge, etc.) and a custom middleware that maps `X-Auth-Token` header → `Authorization` header. Auth failures log full token claims and expiry.
 - **Culture:** Ghanaian Cedi (`en-GH`, `₵`) is forced via `CultureInfo.DefaultThreadCurrentCulture`.
-- **Mobile is Android-only:** `MobileApp.csproj` targets `net9.0-android` only. CI builds a signed APK.
+- **Mobile is Android-only:** `MobileApp.csproj` targets `net10.0-android` only. CI builds a signed APK.
 - **Mobile compiled bindings:** `MauiEnableXamlCBindingWithSourceCompilation` is enabled globally.
 - **MVVM:** Mobile uses `CommunityToolkit.Mvvm` (`[ObservableProperty]`, `[RelayCommand]`). ViewModels follow `MobileApp/ViewModels/BaseViewModel.cs`.
 

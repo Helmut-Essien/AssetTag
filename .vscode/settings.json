@@ -1,0 +1,4 @@
+{
+  "maui.configuration.useLaunchJsonConfigurations": true,
+  "maui.configuration.disableNonStartupProjectLaunchConfigurationWarning": true
+}

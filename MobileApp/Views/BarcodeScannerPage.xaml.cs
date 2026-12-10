@@ -4,8 +4,8 @@ using ZXing.Net.Maui.Controls;
 namespace MobileApp.Views;
 
 /// <summary>
-/// High-performance barcode scanner page using ZXing.Net.Maui v0.6.0
-/// Follows .NET 9 best practices with XAML-based UI and async/await patterns
+/// High-performance barcode scanner page using ZXing.Net.Maui
+/// Follows .NET 10 best practices with XAML-based UI and async/await patterns
 /// </summary>
 public partial class BarcodeScannerPage : ContentPage
 {

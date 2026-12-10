@@ -8,7 +8,7 @@ namespace MobileApp.ViewModels
 {
     /// <summary>
     /// ViewModel for the update available page
-    /// Follows .NET 9 MAUI best practices with MVVM pattern
+    /// Follows .NET 10 MAUI best practices with MVVM pattern
     /// </summary>
     public partial class UpdateAvailableViewModel : BaseViewModel
     {

@@ -8,7 +8,7 @@ namespace MobileApp.Services;
 
 /// <summary>
 /// Service for checking and managing app version updates
-/// Implements efficient .NET 9 patterns with proper resource management
+/// Implements efficient .NET 10 patterns with proper resource management
 /// </summary>
 public sealed class VersionCheckService : IVersionCheckService
 {
