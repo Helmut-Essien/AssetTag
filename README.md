@@ -29,7 +29,7 @@ The solution is organized into **three main projects** following a layered archi
 
 ```
 AssetTag.sln
-├─ AssetTag/                                    # API Backend (.NET 9 Web API)
+├─ AssetTag/                                    # API Backend (.NET 10 Web API)
 │  ├─ Controllers/                              # REST API endpoint handlers
 │  │  ├─ AssetsController.cs                    # Asset CRUD operations
 │  │  ├─ AuthController.cs                      # Authentication & token endpoints
@@ -68,7 +68,7 @@ AssetTag.sln
 │  ├─ appsettings.Development.json              # Development overrides
 │  └─ AssetTag.csproj                           # Project file
 │
-├─ Portal/                                      # Web Frontend (.NET 9 Razor Pages)
+├─ Portal/                                      # Web Frontend (.NET 10 Razor Pages)
 │  ├─ Pages/                                    # Razor Pages UI components
 │  │  ├─ Index.cshtml                           # Dashboard home page
 │  │  ├─ Index.cshtml.cs                        # Dashboard code-behind
@@ -209,8 +209,8 @@ AssetTag.sln
 | Layer | Technology | Purpose |
 |-------|-----------|---------|
 | **Frontend** | Razor Pages, Bootstrap 5, Chart.js | Server-rendered web UI with responsive design |
-| **Backend** | ASP.NET Core 9, C# 13 | RESTful API development |
-| **Database** | SQL Server, Entity Framework Core 9 | Data persistence with ORM |
+| **Backend** | ASP.NET Core 10, C# 14 | RESTful API development |
+| **Database** | SQL Server, Entity Framework Core 10 | Data persistence with ORM |
 | **Authentication** | JWT (JSON Web Tokens), ASP.NET Identity | Stateless token-based authentication |
 | **AI Integration** | Groq API, HTTP Client | Natural language to SQL query generation |
 | **Email** | SMTP (Gmail, Outlook, etc.) | Email communications |
@@ -2335,11 +2335,11 @@ The following features are identified for future implementation:
 
 | Component | Technology | Version |
 |-----------|-----------|---------|
-| **Backend** | ASP.NET Core | 9.0 |
-| **Language** | C# | 13.0 |
-| **Frontend** | Razor Pages | .NET 9 |
+| **Backend** | ASP.NET Core | 10.0 |
+| **Language** | C# | 14.0 |
+| **Frontend** | Razor Pages | .NET 10 |
 | **Database** | SQL Server | 2019+ |
-| **ORM** | Entity Framework Core | 9.0 |
+| **ORM** | Entity Framework Core | 10.0 |
 | **Authentication** | JWT + ASP.NET Identity | Built-in |
 | **UI Framework** | Bootstrap | 5.x |
 | **Charts** | Chart.js | 4.x |

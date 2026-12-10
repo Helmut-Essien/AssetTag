@@ -14,11 +14,25 @@
             "projectPath": "${workspaceFolder}/Portal/Portal.csproj"
         },
         {
-            "name": "MobileApp",
-            "type": "dotnet",
+            "name": "MobileApp (Android USB)",
+            "type": "maui",
             "request": "launch",
-            "projectPath": "${workspaceFolder}/MobileApp/MobileApp.csproj",
-            "preLaunchTask": "build MobileApp"
+            "preLaunchTask": "maui: Build",
+            "project": "${workspaceFolder}/MobileApp/MobileApp.csproj",
+            "configuration": "Debug",
+            "targetFramework": "net10.0-android",
+            "connectionType": "usb"
+        },
+        {
+            "name": "MobileApp (Android Emulator)",
+            "type": "maui",
+            "request": "launch",
+            "preLaunchTask": "maui: Build",
+            "project": "${workspaceFolder}/MobileApp/MobileApp.csproj",
+            "configuration": "Debug",
+            "targetFramework": "net10.0-android",
+            "device": "emulator-5554",
+            "connectionType": "usb"
         }
     ],
     "compounds": [
@@ -28,8 +42,15 @@
             "stopAll": true
         },
         {
-            "name": "Launch AssetTag + Portal + MobileApp",
-            "configurations": ["AssetTag", "Portal", "MobileApp"],
+            "name": "Launch AssetTag + MobileApp USB",
+            "configurations": ["AssetTag", "MobileApp (Android USB)"],
+            "preLaunchTask": "mobile-preflight-usb",
+            "stopAll": true
+        },
+        {
+            "name": "Launch AssetTag + MobileApp Emulator",
+            "configurations": ["AssetTag", "MobileApp (Android Emulator)"],
+            "preLaunchTask": "mobile-preflight-emulator",
             "stopAll": true
         }
     ]

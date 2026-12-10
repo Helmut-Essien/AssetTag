@@ -359,5 +359,10 @@ MigrationBackup/
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
 
+# Local emulator launch state (scripts and launch config stay tracked)
+.vscode/emulator.log
+.vscode/.adb-device
+.vscode/assettag.local.env
+
 # Fody - auto-generated XML schema
 FodyWeavers.xsd

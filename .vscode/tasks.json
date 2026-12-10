@@ -9,13 +9,78 @@
         "build",
         "${workspaceFolder}/MobileApp/MobileApp.csproj",
         "-f",
-        "net9.0-android"
+        "net10.0-android"
       ],
       "group": {
         "kind": "build",
         "isDefault": true
       },
       "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "mobile-preflight-usb",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        ".vscode/emulator-preflight.sh",
+        "usb"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "${env:HOME}/Android/Sdk/platform-tools:${env:PATH}"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "close": false
+      }
+    },
+    {
+      "label": "mobile-preflight-emulator",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        ".vscode/emulator-preflight.sh",
+        "emulator"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "${env:HOME}/Android/Sdk/platform-tools:${env:PATH}"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "close": false
+      }
+    },
+    {
+      "label": "mobile: stop",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        ".vscode/mobile-stop.sh"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "${env:HOME}/Android/Sdk/platform-tools:${env:PATH}"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "close": false
+      }
     }
   ]
 }

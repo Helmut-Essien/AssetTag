@@ -10,7 +10,7 @@ description: "Use when changing AssetTag MobileApp architecture: MVVM, DI lifecy
 **AssetTag Mobile App** - A cross-platform .NET MAUI mobile application for offline-first asset management with barcode scanning, biometric authentication, and real-time synchronization.
 
 **Target Platform**: Android (primary), iOS/MacCatalyst (commented out for CI/CD)  
-**Framework**: .NET 9.0 MAUI  
+**Framework**: .NET 10.0 MAUI  
 **Architecture**: MVVM with offline-first data synchronization  
 **Database**: SQLite with Entity Framework Core
 

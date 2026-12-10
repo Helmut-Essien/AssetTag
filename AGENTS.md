@@ -2,12 +2,12 @@
 
 ## Solution overview
 
-AssetTag is a 5-project .NET 9 solution (`AssetTag.sln`):
+AssetTag is a 5-project .NET 10 solution (`AssetTag.sln`):
 
 | Project | Type | Role |
 |---|---|---|
 | `Shared/` | Class Library | DTOs, Models, Constants — referenced by all other projects |
-| `AssetTag/` | ASP.NET Core 9 Web API | Backend API |
+| `AssetTag/` | ASP.NET Core 10 Web API | Backend API |
 | `Portal/` | Razor Pages | Web frontend (depends on API) |
 | `MobileApp/` | .NET MAUI (Android only) | Mobile client |
 | `MobileData/` | Class Library | Mobile local SQLite via EF Core |
@@ -58,7 +58,7 @@ There are **no test projects** and **no lint/format commands** configured.
 - **JWT auth**: Bearer JWT with security-stamp validation. Middleware maps `X-Auth-Token` → `Authorization`. Production logging is Information-level and does not log token values; verbose request middleware is Development-only.
 - **Health**: Anonymous `GET /health/live` (process) and `GET /health/ready` (SQL). Mobile connectivity still uses `GET /api/test/ping`.
 - **Culture**: Ghanaian Cedi (`en-GH`, `₵`) is forced via `CultureInfo.DefaultThreadCurrentCulture`.
-- **Mobile is Android-only**: `MobileApp.csproj` targets `net9.0-android` only. Other platforms are commented out. CI builds a signed APK.
+- **Mobile is Android-only**: `MobileApp.csproj` targets `net10.0-android` only. Other platforms are commented out. CI builds a signed APK.
 - **Mobile compiled bindings**: `MauiEnableXamlCBindingWithSourceCompilation` is enabled globally.
 - **MVVM**: Mobile uses `CommunityToolkit.Mvvm` (`[ObservableProperty]`, `[RelayCommand]` base classes). ViewModels follow the pattern in `MobileApp/ViewModels/BaseViewModel.cs`.
 
