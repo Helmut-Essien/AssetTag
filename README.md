@@ -25,7 +25,7 @@ A comprehensive, enterprise-grade asset management platform for Methodist Univer
 
 ### Project Structure
 
-The solution is organized into **three main projects** following a layered architecture pattern:
+The solution is organized into **four main projects** following a layered architecture pattern:
 
 ```
 AssetTag.sln
@@ -177,6 +177,35 @@ AssetTag.sln
 │  │
 │  └─ Shared.csproj                             # Project file
 │
+├─ MobileApp/                                   # Mobile Frontend (.NET 9 MAUI)
+│  ├─ Platforms/                                # Platform-specific code
+│  │  ├─ Android/                               # Android platform implementations
+│  │  │  ├─ MainActivity.cs                     # Android main activity
+│  │  │  └─ MainApplication.cs                  # Android application class
+│  │  ├─ iOS/                                   # iOS platform implementations
+│  │  ├─ MacCatalyst/                           # macOS Catalyst implementations
+│  │  └─ Windows/                               # Windows platform implementations
+│  │
+│  ├─ Data/                                     # Local data access layer
+│  │  └─ LocalDbContext.cs                      # SQLite EF Core context for offline storage
+│  │
+│  ├─ Resources/                                # Application resources
+│  │  ├─ Raw/                                   # Raw resource files
+│  │  │  └─ AboutAssets.txt                     # Asset documentation
+│  │  └─ Styles/                                # App-wide styles
+│  │     ├─ Colors.xaml                         # Color definitions
+│  │     └─ Styles.xaml                         # Style definitions
+│  │
+│  ├─ App.xaml                                  # Main app resource dictionary
+│  ├─ App.xaml.cs                               # App code-behind
+│  ├─ AppShell.xaml                             # Navigation shell structure
+│  ├─ AppShell.xaml.cs                          # Navigation shell code-behind
+│  ├─ MainPage.xaml                             # Main page UI
+│  ├─ MainPage.xaml.cs                          # Main page code-behind
+│  ├─ GlobalXmlns.cs                            # Global XML namespace definitions
+│  ├─ MauiProgram.cs                            # MAUI DI & configuration
+│  └─ MobileApp.csproj                          # Project file
+│
 ├─ README.md                                    # Project documentation
 ├─ LICENSE                                      # MIT License
 ├─ .gitignore                                   # Git ignore rules
@@ -190,7 +219,6 @@ AssetTag.sln
 **API Backend (AssetTag/)**
 - **Controllers**: REST API endpoints handling HTTP requests and responses
 - **Services**: Business logic, AI integration, email, token management
-- **Models**: Entity Framework Core entities and domain models
 - **Data**: Database context, migrations, seed data, and design-time factories
 - **Filters**: Custom authorization and validation filters
 
@@ -200,9 +228,17 @@ AssetTag.sln
 - **Handlers**: HTTP message handlers for token refresh and error handling
 - **wwwroot**: Static CSS, JavaScript, images, and third-party libraries
 
+**Mobile Frontend (MobileApp/)**
+- **Platforms**: Platform-specific code for Android, iOS, macOS Catalyst, and Windows
+- **Data**: SQLite local database for offline asset data storage
+- **Resources**: App resources including styles and raw files
+  - Styles: Color and style definitions in XAML
+  - Raw: Static asset files
+- **App Shell & Pages**: XAML-based UI components for navigation and screens
+
 **Shared Library (Shared/)**
 - **DTOs**: Data Transfer Objects for inter-project communication
-- **Models**: Common enumerations and utility classes
+- **Models**: Common entity models used across all projects
 
 ### Technology Stack
 
@@ -299,6 +335,36 @@ AssetTag.sln
   - `RefreshTokenDto` - Token refresh models
   - `InvitationDto` - User invitation models
   - `DashboardDTO` - Dashboard data models
+
+#### **4. Mobile Frontend (MobileApp Project)**
+
+**Purpose**: Provides a cross-platform mobile application for iOS, Android, Windows, and macOS with offline capabilities.
+
+**Key Components**:
+- **Platforms** (`/Platforms`): Platform-specific implementations
+  - `Android/` - Android-specific code and configurations
+  - `iOS/` - iOS-specific code and configurations
+  - `Windows/` - Windows-specific code and configurations
+  - `MacCatalyst/` - macOS Catalyst-specific code and configurations
+
+- **Data** (`/Data`): Local data persistence layer
+  - `LocalDbContext` - SQLite Entity Framework Core context for offline storage
+  - Enables offline-first functionality with syncing when connectivity resumes
+
+- **Resources** (`/Resources`): Application resources
+  - `Styles/`: XAML style and color definitions
+    - `Colors.xaml` - Centralized color palette
+    - `Styles.xaml` - Reusable component styles
+  - `Raw/`: Static resource files and documentation
+
+- **App Shell & Navigation**:
+  - `App.xaml/cs` - Application-level configuration and resources
+  - `AppShell.xaml/cs` - Navigation structure and routing
+  - `MainPage.xaml/cs` - Landing page UI and logic
+  - `GlobalXmlns.cs` - Global XML namespace definitions for XAML
+
+- **Core Configuration**:
+  - `MauiProgram.cs` - Dependency injection and MAUI platform configuration
 
 ### Data Flow
 
@@ -2341,7 +2407,7 @@ The following features are identified for future implementation:
 | **Database** | SQL Server | 2019+ |
 | **ORM** | Entity Framework Core | 10.0 |
 | **Authentication** | JWT + ASP.NET Identity | Built-in |
-| **UI Framework** | Bootstrap | 5.x |
+| **UI Framework (Web)** | Bootstrap | 5.x |
 | **Charts** | Chart.js | 4.x |
 | **AI Integration** | Groq API | mixtral-8x7b |
 | **ID Generation** | ULID | 1.7.x |
