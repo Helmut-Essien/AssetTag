@@ -65,12 +65,12 @@
 		======================================================================
 		-->
 		<!-- REQUIRED: integer versionCode — always increment for each store/side-load APK -->
-		<ApplicationVersion>2</ApplicationVersion>
+		<ApplicationVersion>3</ApplicationVersion>
 		<!-- REQUIRED: display / tag version — CI builds mobile-v{this} -->
-		<ApplicationDisplayVersion>1.0.2</ApplicationDisplayVersion>
+		<ApplicationDisplayVersion>1.0.3</ApplicationDisplayVersion>
 		<!-- Keep aligned with ApplicationVersion / ApplicationDisplayVersion -->
-		<AndroidVersionCode>2</AndroidVersionCode>
-		<AndroidVersionName>1.0.2</AndroidVersionName>
+		<AndroidVersionCode>3</AndroidVersionCode>
+		<AndroidVersionName>1.0.3</AndroidVersionName>
 
 		<!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
 		<WindowsPackageType>None</WindowsPackageType>

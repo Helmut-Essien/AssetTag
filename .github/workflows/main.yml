@@ -346,6 +346,7 @@ jobs:
         env:
           ConnectionStrings__DefaultConnection: ${{ secrets.MONSTERASP_DATABASE_CONNECTION }}
         run: |
+          dotnet restore AssetTag/AssetTag.csproj
           dotnet tool install --global dotnet-ef --version 10.*
           dotnet ef database update \
             --project AssetTag/AssetTag.csproj \

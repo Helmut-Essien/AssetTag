@@ -119,3 +119,80 @@ Removed `/tmp/ralph-restore.log`, `/tmp/ralph-vuln.log`, `/tmp/ralph-build.log`,
 ### Residual notes
 
 Commit was not created. The commit rule requires every mandatory gate to be PASS. Lint is N/A because the repository defines no lint command. Changes remain in the working tree. `REVIEW_LOG.md` is the review record from this run.
+
+## Iteration 1 — 2026-12-10 — location picker dark mode
+
+### Snapshot
+
+Branch: `mobileApp`
+
+```
+ M MobileApp/Views/AddAssetPage.xaml
+```
+
+```
+ MobileApp/Views/AddAssetPage.xaml | 1 +
+ 1 file changed, 1 insertion(+)
+```
+
+Slice: working-tree change that sets the Add Asset location-row background.
+
+Discovery:
+
+- Repo root: `/home/helmut/Documents/My Projects/AssetTag`
+- Build: `dotnet build AssetTag.sln`
+- Test: `dotnet test MobileApp.Tests/MobileApp.Tests.csproj`
+- Lint: none. `AGENTS.md:44` says "There are **no test projects** and **no lint/format commands** configured."
+- Benchmark: none defined.
+- Project touched: `MobileApp`.
+- Emulator `emulator-5554` was already attached. Commit authorization is granted by the review request.
+
+### Gate state
+
+| Gate | State | Command | Evidence |
+|---|---|---|---|
+| Build | PASS | `dotnet build AssetTag.sln --no-restore -c Debug` | exit 0; `Build succeeded.` `0 Warning(s)` `0 Error(s)` |
+| Lint | N/A | none defined | `AGENTS.md:44` |
+| Test | PASS | `dotnet test MobileApp.Tests/MobileApp.Tests.csproj --verbosity minimal` | `Passed!  - Failed:     0, Passed:   112, Skipped:     0, Total:   112` |
+| Performance | N/A | none | classification C; one theme color binding |
+
+Android Debug build of `MobileApp/MobileApp.csproj` for `net10.0-android` also exited 0 with `Build succeeded.`
+
+### Pass ledger
+
+| Pass | State | Tools | Findings | Dismissals |
+|---|---|---|---|---|
+| 1 Bugs & control flow | done | Read, git diff | none | tap handler still selects the bound location |
+| 2 Edge cases | done | Read | none blocking | empty description still renders; row background is theme-bound |
+| 3 Security | done | Read, git diff | none | change is a color binding only |
+| 4 Senior developer | done | build, test | none blocking | no API, migration, or dependency change |
+| 5 UI / UX | done | emulator screenshot, contrast calculation | P3 light description contrast | dark-mode names are readable |
+
+### Findings
+
+Fixed: none in this review. The slice already sets the row background.
+
+Dismissed:
+
+- `MobileApp/Views/AddAssetPage.xaml:647` `BackgroundColor="{AppThemeBinding Light={StaticResource InputFill}, Dark={StaticResource InputFillDark}}"` renders readable location names. Dark-mode screenshot shows Accra, Annex, Kasoa, and Main on dark rows. Light-mode screenshot shows the same names on light rows.
+- Dark name contrast of `#FFFFFF` on `#333333` is 12.63. Dark secondary `#C8C8C8` on `#333333` is 7.55. Light name `#333333` on `#F8F9FA` is 11.99. Light secondary `#666666` on `#F8F9FA` is 5.45.
+- Before this background, white name text on a white frame is contrast 1.00, and `#C8C8C8` on white is 1.67.
+- `MobileApp/Views/AddAssetPage.xaml.cs:77-85` still reads the tapped row `BindingContext` and executes `SelectLocationCommand`.
+
+Open:
+
+- P3 `MobileApp/Views/AddAssetPage.xaml:673` description text uses `TextTertiary` `#999999` on `InputFill` `#F8F9FA`, contrast 2.70. The same tertiary color on white is 2.85. Record only.
+- P3 dark description `#919191` on `#333333` is contrast 4.01, below 4.5 for small text. Record only.
+
+Out of scope:
+
+- `MobileApp/Views/AddAssetPage.xaml:627-628` close button is `WidthRequest="32"` and `HeightRequest="32"`. That size predates this slice.
+- `AGENTS.md:44` still says there are no test projects.
+
+### Teardown
+
+Removed `/tmp/ralph-ui-now.png`, `/tmp/ralph-ui-dark.png`, `/tmp/ralph-ui-build.log`, `/tmp/ralph-ui-sln.log`, and `/tmp/ralph-ui-test.log`. Did not remove `.cursor/ralph/done`, which existed before this run. Did not stop the already-running emulator.
+
+### Residual notes
+
+Commit was not created. The commit rule requires every mandatory gate to be PASS. Lint is N/A because the repository defines no lint command. The XAML change and this log update remain in the working tree.
