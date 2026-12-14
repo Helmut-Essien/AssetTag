@@ -183,7 +183,7 @@ public partial class AddAssetViewModel : BaseViewModel
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlert("Error", $"Failed to load form data: {ex.Message}", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", $"Failed to load form data: {ex.Message}", "OK");
         }
         finally
         {
@@ -247,7 +247,7 @@ public partial class AddAssetViewModel : BaseViewModel
             var asset = await _assetService.GetAssetByIdAsync(assetId);
             if (asset == null)
             {
-                await Shell.Current.DisplayAlert("Error", "Asset not found", "OK");
+                await Shell.Current.DisplayAlertAsync("Error", "Asset not found", "OK");
                 _editingAssetId = null;
                 return;
             }
@@ -280,7 +280,7 @@ public partial class AddAssetViewModel : BaseViewModel
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlert("Error", $"Failed to load asset: {ex.Message}", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", $"Failed to load asset: {ex.Message}", "OK");
         }
         finally
         {
@@ -312,7 +312,7 @@ public partial class AddAssetViewModel : BaseViewModel
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlert("Error", $"Failed to load form data: {ex.Message}", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", $"Failed to load form data: {ex.Message}", "OK");
         }
     }
 
@@ -332,7 +332,7 @@ public partial class AddAssetViewModel : BaseViewModel
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlert("Error", $"Failed to load categories: {ex.Message}", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", $"Failed to load categories: {ex.Message}", "OK");
             return new List<Category>();
         }
     }
@@ -353,7 +353,7 @@ public partial class AddAssetViewModel : BaseViewModel
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlert("Error", $"Failed to load departments: {ex.Message}", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", $"Failed to load departments: {ex.Message}", "OK");
             return new List<Department>();
         }
     }
@@ -385,7 +385,7 @@ public partial class AddAssetViewModel : BaseViewModel
                 if (existingAsset != null)
                 {
                     // Asset already exists - ask user what to do
-                    var loadExisting = await Shell.Current.DisplayAlert(
+                    var loadExisting = await Shell.Current.DisplayAlertAsync(
                         "Asset Already Exists",
                         $"An asset with tag '{scannedValue}' already exists:\n\n" +
                         $"Name: {existingAsset.Name}\n" +
@@ -414,7 +414,7 @@ public partial class AddAssetViewModel : BaseViewModel
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlert("Error", $"Failed to scan barcode: {ex.Message}", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", $"Failed to scan barcode: {ex.Message}", "OK");
         }
         finally
         {
@@ -434,43 +434,43 @@ public partial class AddAssetViewModel : BaseViewModel
         // Validate required fields
         if (string.IsNullOrWhiteSpace(AssetTag))
         {
-            await Shell.Current.DisplayAlert("Validation Error", "Asset Tag is required", "OK");
+            await Shell.Current.DisplayAlertAsync("Validation Error", "Asset Tag is required", "OK");
             return;
         }
 
         if (string.IsNullOrWhiteSpace(Name))
         {
-            await Shell.Current.DisplayAlert("Validation Error", "Asset Name is required", "OK");
+            await Shell.Current.DisplayAlertAsync("Validation Error", "Asset Name is required", "OK");
             return;
         }
 
         if (SelectedCategory == null)
         {
-            await Shell.Current.DisplayAlert("Validation Error", "Please select a category", "OK");
+            await Shell.Current.DisplayAlertAsync("Validation Error", "Please select a category", "OK");
             return;
         }
 
         if (SelectedLocation == null)
         {
-            await Shell.Current.DisplayAlert("Validation Error", "Please select a location", "OK");
+            await Shell.Current.DisplayAlertAsync("Validation Error", "Please select a location", "OK");
             return;
         }
 
         if (SelectedDepartment == null)
         {
-            await Shell.Current.DisplayAlert("Validation Error", "Please select a department", "OK");
+            await Shell.Current.DisplayAlertAsync("Validation Error", "Please select a department", "OK");
             return;
         }
 
         if (string.IsNullOrWhiteSpace(SelectedStatus))
         {
-            await Shell.Current.DisplayAlert("Validation Error", "Please select a status", "OK");
+            await Shell.Current.DisplayAlertAsync("Validation Error", "Please select a status", "OK");
             return;
         }
 
         if (string.IsNullOrWhiteSpace(SelectedCondition))
         {
-            await Shell.Current.DisplayAlert("Validation Error", "Please select a condition", "OK");
+            await Shell.Current.DisplayAlertAsync("Validation Error", "Please select a condition", "OK");
             return;
         }
 
@@ -523,7 +523,7 @@ public partial class AddAssetViewModel : BaseViewModel
             if (success)
             {
                 var actionText = IsEditMode ? "updated" : "created";
-                await Shell.Current.DisplayAlert("Success", $"Asset {actionText} successfully", "OK");
+                await Shell.Current.DisplayAlertAsync("Success", $"Asset {actionText} successfully", "OK");
                 
                 // Clear the editing asset ID
                 _editingAssetId = null;
@@ -532,12 +532,12 @@ public partial class AddAssetViewModel : BaseViewModel
             }
             else
             {
-                await Shell.Current.DisplayAlert("Error", message, "OK");
+                await Shell.Current.DisplayAlertAsync("Error", message, "OK");
             }
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlert("Error", $"Failed to save asset: {ex.Message}", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", $"Failed to save asset: {ex.Message}", "OK");
         }
         finally
         {
@@ -558,7 +558,7 @@ public partial class AddAssetViewModel : BaseViewModel
     [RelayCommand]
     private async Task CancelAsync()
     {
-        var confirm = await Shell.Current.DisplayAlert(
+        var confirm = await Shell.Current.DisplayAlertAsync(
             "Confirm",
             "Discard changes and go back?",
             "Yes",
@@ -575,7 +575,7 @@ public partial class AddAssetViewModel : BaseViewModel
     {
         if (!HasLocations)
         {
-            var addLocation = await Shell.Current.DisplayAlert(
+            var addLocation = await Shell.Current.DisplayAlertAsync(
                 "No Locations Available",
                 "You don't have any saved locations yet. Add a location first, then assign assets to it.",
                 "Add Location",

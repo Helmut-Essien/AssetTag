@@ -124,7 +124,7 @@ namespace MobileApp.ViewModels
                 {
                     await MainThread.InvokeOnMainThreadAsync(async () =>
                     {
-                        await Shell.Current.DisplayAlert(
+                        await Shell.Current.DisplayAlertAsync(
                             "Update Ready",
                             "The update has been downloaded successfully. Please complete the installation when prompted.",
                             "OK");
@@ -137,7 +137,7 @@ namespace MobileApp.ViewModels
                 {
                     await MainThread.InvokeOnMainThreadAsync(async () =>
                     {
-                        await Shell.Current.DisplayAlert(
+                        await Shell.Current.DisplayAlertAsync(
                             "Download Failed",
                             $"Failed to download update: {message}\n\nPlease check your internet connection and try again.",
                             "OK");
@@ -148,7 +148,7 @@ namespace MobileApp.ViewModels
             {
                 await MainThread.InvokeOnMainThreadAsync(async () =>
                 {
-                    await Shell.Current.DisplayAlert(
+                    await Shell.Current.DisplayAlertAsync(
                         "Error",
                         $"An error occurred: {ex.Message}",
                         "OK");
@@ -177,7 +177,7 @@ namespace MobileApp.ViewModels
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlert(
+                await Shell.Current.DisplayAlertAsync(
                     "Error",
                     $"Could not open release notes: {ex.Message}",
                     "OK");

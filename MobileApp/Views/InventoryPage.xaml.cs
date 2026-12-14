@@ -57,7 +57,7 @@ namespace MobileApp.Views
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"Error loading inventory: {ex.Message}");
-                await DisplayAlert("Error", "Failed to load assets. Please try again.", "OK");
+                await DisplayAlertAsync("Error", "Failed to load assets. Please try again.", "OK");
             }
             finally
             {

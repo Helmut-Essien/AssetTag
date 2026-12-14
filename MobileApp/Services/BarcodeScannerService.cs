@@ -19,7 +19,7 @@ public class BarcodeScannerService : IBarcodeScannerService
             status = await Permissions.RequestAsync<Permissions.Camera>();
             if (status != PermissionStatus.Granted)
             {
-                await Shell.Current.DisplayAlert(
+                await Shell.Current.DisplayAlertAsync(
                     "Permission Denied",
                     "Camera permission is required to scan barcodes. Please enable it in settings.",
                     "OK");

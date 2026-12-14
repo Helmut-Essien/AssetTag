@@ -189,7 +189,7 @@ namespace MobileApp.ViewModels
                     }
                     else
                     {
-                        await Shell.Current.DisplayAlert(
+                        await Shell.Current.DisplayAlertAsync(
                             "Asset Not Found",
                             $"No asset found with tag: {scannedValue}",
                             "OK");
@@ -198,7 +198,7 @@ namespace MobileApp.ViewModels
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlert("Error", $"Failed to scan asset: {ex.Message}", "OK");
+                await Shell.Current.DisplayAlertAsync("Error", $"Failed to scan asset: {ex.Message}", "OK");
             }
         }
 
@@ -214,7 +214,7 @@ namespace MobileApp.ViewModels
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlert("Error", $"Failed to navigate: {ex.Message}", "OK");
+                await Shell.Current.DisplayAlertAsync("Error", $"Failed to navigate: {ex.Message}", "OK");
             }
         }
 
@@ -232,7 +232,7 @@ namespace MobileApp.ViewModels
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlert("Error", ex.Message, "OK");
+                await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
             }
         }
 
@@ -260,14 +260,14 @@ namespace MobileApp.ViewModels
 
                 await Task.Delay(400);
 
-                await Shell.Current.DisplayAlert(
+                await Shell.Current.DisplayAlertAsync(
                     success ? "Success" : "Sync Error",
                     message,
                     "OK");
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlert("Error", $"Sync failed: {ex.Message}", "OK");
+                await Shell.Current.DisplayAlertAsync("Error", $"Sync failed: {ex.Message}", "OK");
             }
             finally
             {
@@ -309,7 +309,7 @@ namespace MobileApp.ViewModels
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlert("Error", ex.Message, "OK");
+                await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
             }
         }
 
@@ -322,7 +322,7 @@ namespace MobileApp.ViewModels
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlert("Error", ex.Message, "OK");
+                await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
             }
         }
     }

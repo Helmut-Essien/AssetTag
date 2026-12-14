@@ -20,6 +20,10 @@ namespace MobileApp
 {
     public static class MauiProgram
     {
+        [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage(
+            "Interoperability",
+            "CA1416:Validate platform compatibility",
+            Justification = "Shipped app is Android-only; net10.0 is a test-reference TFM without a platform identifier.")]
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();

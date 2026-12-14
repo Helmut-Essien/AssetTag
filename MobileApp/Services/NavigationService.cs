@@ -74,7 +74,7 @@ namespace MobileApp.Services
         /// </summary>
         public async Task DisplayAlertAsync(string title, string message, string cancel)
         {
-            await Shell.Current.DisplayAlert(title, message, cancel);
+            await Shell.Current.DisplayAlertAsync(title, message, cancel);
         }
 
         /// <summary>
@@ -82,7 +82,7 @@ namespace MobileApp.Services
         /// </summary>
         public async Task<bool> DisplayConfirmAsync(string title, string message, string accept, string cancel)
         {
-            return await Shell.Current.DisplayAlert(title, message, accept, cancel);
+            return await Shell.Current.DisplayAlertAsync(title, message, accept, cancel);
         }
 
         /// <summary>

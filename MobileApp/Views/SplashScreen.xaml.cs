@@ -113,7 +113,7 @@ namespace MobileApp.Views
                         return;
                     }
 
-                    var retry = await DisplayAlert(
+                    var retry = await DisplayAlertAsync(
                         "Startup Error",
                         "The app could not finish starting. Your session is still saved.",
                         "Retry",
@@ -142,22 +142,22 @@ namespace MobileApp.Views
             while (_isAnimating)
             {
                 // Dot 1 pulses
-                await Dot1.FadeTo(1, 200);
+                await Dot1.FadeToAsync(1, 200);
                 await Task.Delay(100);
                 
                 // Dot 2 pulses
-                await Dot2.FadeTo(1, 200);
+                await Dot2.FadeToAsync(1, 200);
                 await Task.Delay(100);
                 
                 // Dot 3 pulses
-                await Dot3.FadeTo(1, 200);
+                await Dot3.FadeToAsync(1, 200);
                 await Task.Delay(200);
                 
                 // All fade back to dim state
                 await Task.WhenAll(
-                    Dot1.FadeTo(0.3, 200),
-                    Dot2.FadeTo(0.3, 200),
-                    Dot3.FadeTo(0.3, 200)
+                    Dot1.FadeToAsync(0.3, 200),
+                    Dot2.FadeToAsync(0.3, 200),
+                    Dot3.FadeToAsync(0.3, 200)
                 );
                 
                 // Brief pause before next cycle

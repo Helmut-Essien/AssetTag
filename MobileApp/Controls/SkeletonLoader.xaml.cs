@@ -61,8 +61,8 @@ public partial class SkeletonLoader : ContentView
         {
             while (true)
             {
-                await element.FadeTo(0.7, 700, Easing.SinInOut);
-                await element.FadeTo(1.0, 700, Easing.SinInOut);
+                await element.FadeToAsync(0.7, 700, Easing.SinInOut);
+                await element.FadeToAsync(1.0, 700, Easing.SinInOut);
             }
         }
         catch (Exception)

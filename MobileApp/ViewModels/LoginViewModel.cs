@@ -119,7 +119,7 @@ namespace MobileApp.ViewModels
         {
             if (!BiometricAvailable)
             {
-                await Shell.Current.DisplayAlert("Not Available",
+                await Shell.Current.DisplayAlertAsync("Not Available",
                     "Biometric authentication is not available on this device.",
                     "OK");
                 return;
@@ -127,7 +127,7 @@ namespace MobileApp.ViewModels
 
             if (!BiometricEnabled)
             {
-                await Shell.Current.DisplayAlert("Not Enabled",
+                await Shell.Current.DisplayAlertAsync("Not Enabled",
                     "Please login with your email and password first, then enable biometric authentication.",
                     "OK");
                 return;

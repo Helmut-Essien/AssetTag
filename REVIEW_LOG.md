@@ -196,3 +196,98 @@ Removed `/tmp/ralph-ui-now.png`, `/tmp/ralph-ui-dark.png`, `/tmp/ralph-ui-build.
 ### Residual notes
 
 Commit was not created. The commit rule requires every mandatory gate to be PASS. Lint is N/A because the repository defines no lint command. The XAML change and this log update remain in the working tree.
+
+## Iteration 1 — 2026-12-14 — MAUI obsolete API cleanup
+
+### Snapshot
+
+Branch: `mobileApp`
+
+```
+ M MobileApp/Controls/SkeletonLoader.xaml.cs
+ M MobileApp/MauiProgram.cs
+ M MobileApp/Services/BarcodeScannerService.cs
+ M MobileApp/Services/NavigationService.cs
+ M MobileApp/ViewModels/AddAssetViewModel.cs
+ M MobileApp/ViewModels/AddLocationViewModel.cs
+ M MobileApp/ViewModels/EditLocationViewModel.cs
+ M MobileApp/ViewModels/InventoryViewModel.cs
+ M MobileApp/ViewModels/LocationsViewModel.cs
+ M MobileApp/ViewModels/LoginViewModel.cs
+ M MobileApp/ViewModels/MainPageViewModel.cs
+ M MobileApp/ViewModels/UpdateAvailableViewModel.cs
+ M MobileApp/Views/InventoryPage.xaml.cs
+ M MobileApp/Views/LoginPage.xaml.cs
+ M MobileApp/Views/SplashScreen.xaml.cs
+```
+
+```
+ MobileApp/Controls/SkeletonLoader.xaml.cs        |  4 +--
+ MobileApp/MauiProgram.cs                         |  4 +++
+ MobileApp/Services/BarcodeScannerService.cs      |  2 +-
+ MobileApp/Services/NavigationService.cs          |  4 +--
+ MobileApp/ViewModels/AddAssetViewModel.cs        | 40 ++++++++++++------------
+ ... 15 files changed, 94 insertions(+), 90 deletions(-)
+```
+
+Slice: working-tree diff replacing obsolete MAUI `DisplayAlert` / `DisplayActionSheet` / `FadeTo` APIs, CA1416 suppress on `CreateMauiApp`, and LoginPage IME nullability.
+
+Discovery:
+
+- Repo root: `/home/helmut/Documents/My Projects/AssetTag`
+- Branch: `mobileApp`
+- Build: `dotnet build AssetTag.sln`
+- Test: `dotnet test MobileApp.Tests/MobileApp.Tests.csproj` (also `.github/workflows/mobile-tests.yml:35`)
+- Lint: none. `AGENTS.md:44` "no lint/format commands"
+- Benchmark: none defined.
+- Runtime: no DB/browser required for this slice.
+- Commit authorization: granted by this review prompt (`commit: authorized`).
+
+### Gate state
+
+| Gate | State | Command | Evidence |
+|---|---|---|---|
+| Build | PASS | `dotnet build AssetTag.sln -c Debug --verbosity minimal` | exit 0; `0 Warning(s)` `0 Error(s)` |
+| Lint | N/A | none defined | `AGENTS.md:44` |
+| Test | PASS | `dotnet test MobileApp.Tests/MobileApp.Tests.csproj --configuration Debug --verbosity minimal` | `Passed!  - Failed:     0, Passed:   112, Skipped:     0, Total:   112` |
+| Performance | N/A | none | classification C; no benchmark harness |
+
+### Pass ledger
+
+| Pass | State | Tools | Findings | Dismissals |
+|---|---|---|---|---|
+| 1 Bugs | ran | Read/Grep/diff | P2 LoginPage Consumed fallback | DisplayAlertAsync return types match prior bool/string usage |
+| 2 Edges | ran | Read LoginPage | none in-slice after P2 fix | `_imeInset = 0` is the same default as uninitialized |
+| 3 Security | ran | Grep diff | none | no secrets, auth, or sinks changed |
+| 4 Senior | ran | Read MauiProgram, nuget XML | P3 broad CA1416 suppress | perf class C |
+| 5 UI | ran | diff Splash/Skeleton/alerts | N/A material UX | API rename only; dialogs/animations equivalent |
+
+### Findings
+
+Fixed:
+
+- P2 `MobileApp/Views/LoginPage.xaml.cs:84` — `"return insets ?? WindowInsetsCompat.Consumed!;"` would mark insets consumed on a null argument. Restored `"return insets ?? new WindowInsetsCompat.Builder().Build()!;"` with null-forgiving on `Build()` for CS8603. Evidence: AndroidX listener should return unconsumed empty insets when the argument is missing, matching the pre-slice `Builder().Build()` path.
+
+Dismissed:
+
+- `MobileApp/ViewModels/AddAssetViewModel.cs:388-395` `DisplayAlertAsync(..., "Yes, Load It", "No, Use Tag Anyway")` assigned to `var loadExisting` then `if (loadExisting)`. Nuget `Microsoft.Maui.Controls.xml` documents `DisplayAlertAsync(string,string,string,string)`. Compile succeeded treating it as `bool` (same as obsolete `DisplayAlert`).
+- `MobileApp/ViewModels/InventoryViewModel.cs:461-470` `DisplayActionSheetAsync` assigned to `var action` compared to `"Cancel"`. Xml documents `DisplayActionSheetAsync(string,string,string,string[])`.
+- `MobileApp/Views/SplashScreen.xaml.cs:145-161` and `SkeletonLoader.xaml.cs:64-65` `FadeToAsync` — xml member `ViewExtensions.FadeToAsync`. Same durations as `FadeTo`.
+- `MobileApp/MauiProgram.cs:23-27` CA1416 suppress is limited to `CreateMauiApp`; shipped TFM is `net10.0-android`. Not a secret or auth change.
+
+Open:
+
+- P3 `MobileApp/MauiProgram.cs:23-27` `[UnconditionalSuppressMessage("Interoperability", "CA1416")]` covers the whole `CreateMauiApp` method, not only `UseMauiCommunityToolkit()`. Record only.
+
+Out of scope:
+
+- `.cursor/skills/mobile-app-architecture/SKILL.md:68` and `:846` still show `Shell.Current.DisplayAlert`.
+- `AGENTS.md:44` still says there are no test projects.
+
+### Teardown
+
+Did not create `.cursor/ralph/done` or other sentinels. Left pre-existing `.cursor/ralph/done` untouched (not created this run). No `/tmp` artifacts from this iteration.
+
+### Residual notes
+
+Commit authorized: mandatory build/test PASS, lint/perf N/A, no open P0/P1. Slice + this log.

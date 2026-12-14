@@ -8,7 +8,7 @@ namespace MobileApp.Views
 {
     public partial class LoginPage : ContentPage
     {
-        private double _imeInset;
+        private double _imeInset = 0;
 
         public LoginPage(LoginViewModel viewModel)
         {
@@ -79,9 +79,9 @@ namespace MobileApp.Views
 
             public WindowInsetsCompat OnApplyWindowInsets(Android.Views.View? v, WindowInsetsCompat? insets)
             {
-                var imeBottom = insets?.GetInsets(WindowInsetsCompat.Type.Ime()).Bottom ?? 0;
+                var imeBottom = insets?.GetInsets(WindowInsetsCompat.Type.Ime())?.Bottom ?? 0;
                 _onIme(imeBottom);
-                return insets ?? new WindowInsetsCompat.Builder().Build();
+                return insets ?? new WindowInsetsCompat.Builder().Build()!;
             }
         }
 #endif

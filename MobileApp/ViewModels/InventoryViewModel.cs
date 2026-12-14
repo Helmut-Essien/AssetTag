@@ -193,7 +193,7 @@ namespace MobileApp.ViewModels
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"Error loading assets: {ex.Message}");
-                await Shell.Current.DisplayAlert("Error", "Failed to load assets. Please try again.", "OK");
+                await Shell.Current.DisplayAlertAsync("Error", "Failed to load assets. Please try again.", "OK");
             }
             finally
             {
@@ -372,7 +372,7 @@ namespace MobileApp.ViewModels
                 // Always update sync status to reflect current state
                 await UpdateSyncStatusAsync();
                 
-                await Shell.Current.DisplayAlert(
+                await Shell.Current.DisplayAlertAsync(
                     success ? "Sync Complete" : "Sync Error",
                     message,
                     "OK");
@@ -385,7 +385,7 @@ namespace MobileApp.ViewModels
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlert("Error", $"Sync failed: {ex.Message}", "OK");
+                await Shell.Current.DisplayAlertAsync("Error", $"Sync failed: {ex.Message}", "OK");
                 // Update status even on exception to show accurate pending count
                 await UpdateSyncStatusAsync();
             }
@@ -458,7 +458,7 @@ namespace MobileApp.ViewModels
         [RelayCommand]
         private async Task ShowSortOptionsAsync()
         {
-            var action = await Shell.Current.DisplayActionSheet(
+            var action = await Shell.Current.DisplayActionSheetAsync(
                 "Sort By",
                 "Cancel",
                 null,
@@ -482,7 +482,7 @@ namespace MobileApp.ViewModels
         [RelayCommand]
         private async Task ShowAdvancedFiltersAsync()
         {
-            var action = await Shell.Current.DisplayActionSheet(
+            var action = await Shell.Current.DisplayActionSheetAsync(
                 "Filter inventory",
                 "Cancel",
                 "Clear Filters",
@@ -513,7 +513,7 @@ namespace MobileApp.ViewModels
 
             if (action == "Sync Status")
             {
-                var selected = await Shell.Current.DisplayActionSheet(
+                var selected = await Shell.Current.DisplayActionSheetAsync(
                     "Sync Status",
                     "Cancel",
                     null,
@@ -686,7 +686,7 @@ namespace MobileApp.ViewModels
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlert("Error", ex.Message, "OK");
+                await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
             }
         }
 
@@ -702,7 +702,7 @@ namespace MobileApp.ViewModels
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlert("Error", $"Failed to navigate: {ex.Message}", "OK");
+                await Shell.Current.DisplayAlertAsync("Error", $"Failed to navigate: {ex.Message}", "OK");
             }
         }
 
@@ -723,7 +723,7 @@ namespace MobileApp.ViewModels
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlert("Error", $"Failed to scan barcode: {ex.Message}", "OK");
+                await Shell.Current.DisplayAlertAsync("Error", $"Failed to scan barcode: {ex.Message}", "OK");
             }
         }
 

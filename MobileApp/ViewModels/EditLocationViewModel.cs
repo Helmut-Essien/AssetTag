@@ -77,7 +77,7 @@ public partial class EditLocationViewModel : BaseViewModel
             var location = await _locationService.GetLocationByIdAsync(_locationId);
             if (location == null)
             {
-                await Shell.Current.DisplayAlert("Error", "Location not found", "OK");
+                await Shell.Current.DisplayAlertAsync("Error", "Location not found", "OK");
                 await Shell.Current.GoToAsync("..");
                 return;
             }
@@ -99,7 +99,7 @@ public partial class EditLocationViewModel : BaseViewModel
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlert("Error", $"Failed to load location: {ex.Message}", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", $"Failed to load location: {ex.Message}", "OK");
             await Shell.Current.GoToAsync("..");
         }
         finally
@@ -124,7 +124,7 @@ public partial class EditLocationViewModel : BaseViewModel
 
             if (error != null)
             {
-                await Shell.Current.DisplayAlert("Location Error", error, "OK");
+                await Shell.Current.DisplayAlertAsync("Location Error", error, "OK");
                 return;
             }
 
@@ -135,7 +135,7 @@ public partial class EditLocationViewModel : BaseViewModel
                 HasCoordinates = true;
                 CoordinatesDisplay = $"Lat: {lat.Value:F6}, Lon: {lon.Value:F6}";
                 
-                await Shell.Current.DisplayAlert(
+                await Shell.Current.DisplayAlertAsync(
                     "Success",
                     "GPS coordinates captured successfully!",
                     "OK");
@@ -143,7 +143,7 @@ public partial class EditLocationViewModel : BaseViewModel
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlert("Error", $"Failed to capture location: {ex.Message}", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", $"Failed to capture location: {ex.Message}", "OK");
         }
         finally
         {
@@ -174,20 +174,20 @@ public partial class EditLocationViewModel : BaseViewModel
         // Validate required fields
         if (string.IsNullOrWhiteSpace(Name))
         {
-            await Shell.Current.DisplayAlert("Validation Error", "Location name is required", "OK");
+            await Shell.Current.DisplayAlertAsync("Validation Error", "Location name is required", "OK");
             return;
         }
 
         if (string.IsNullOrWhiteSpace(Campus))
         {
-            await Shell.Current.DisplayAlert("Validation Error", "Campus is required", "OK");
+            await Shell.Current.DisplayAlertAsync("Validation Error", "Campus is required", "OK");
             return;
         }
 
         // Check internet connectivity
         if (!await _authService.IsConnectedToInternet())
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "No Connection",
                 "Updating locations requires an internet connection.",
                 "OK");
@@ -215,17 +215,17 @@ public partial class EditLocationViewModel : BaseViewModel
 
             if (success)
             {
-                await Shell.Current.DisplayAlert("Success", message, "OK");
+                await Shell.Current.DisplayAlertAsync("Success", message, "OK");
                 await Shell.Current.GoToAsync("..");
             }
             else
             {
-                await Shell.Current.DisplayAlert("Error", message, "OK");
+                await Shell.Current.DisplayAlertAsync("Error", message, "OK");
             }
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlert("Error", $"Failed to update location: {ex.Message}", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", $"Failed to update location: {ex.Message}", "OK");
         }
         finally
         {
@@ -239,7 +239,7 @@ public partial class EditLocationViewModel : BaseViewModel
     [RelayCommand]
     private async Task CancelAsync()
     {
-        var confirm = await Shell.Current.DisplayAlert(
+        var confirm = await Shell.Current.DisplayAlertAsync(
             "Confirm",
             "Discard changes and go back?",
             "Yes",

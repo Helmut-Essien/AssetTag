@@ -109,7 +109,7 @@ public partial class LocationsViewModel : BaseViewModel
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"Error loading locations: {ex.Message}");
-            await Shell.Current.DisplayAlert("Error", "Failed to load locations. Please try again.", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", "Failed to load locations. Please try again.", "OK");
         }
         finally
         {
@@ -261,7 +261,7 @@ public partial class LocationsViewModel : BaseViewModel
     [RelayCommand]
     private async Task ShowSortOptionsAsync()
     {
-        var action = await Shell.Current.DisplayActionSheet(
+        var action = await Shell.Current.DisplayActionSheetAsync(
             "Sort By",
             "Cancel",
             null,
@@ -299,7 +299,7 @@ public partial class LocationsViewModel : BaseViewModel
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlert("Error", $"Failed to navigate: {ex.Message}", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", $"Failed to navigate: {ex.Message}", "OK");
         }
     }
 
@@ -313,7 +313,7 @@ public partial class LocationsViewModel : BaseViewModel
 
         try
         {
-            var action = await Shell.Current.DisplayActionSheet(
+            var action = await Shell.Current.DisplayActionSheetAsync(
                 $"{location.Name}",
                 "Cancel",
                 null,
@@ -331,7 +331,7 @@ public partial class LocationsViewModel : BaseViewModel
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlert("Error", ex.Message, "OK");
+            await Shell.Current.DisplayAlertAsync("Error", ex.Message, "OK");
         }
     }
 
@@ -363,7 +363,7 @@ public partial class LocationsViewModel : BaseViewModel
         if (location.Latitude.HasValue && location.Longitude.HasValue)
             details += $"\nCoordinates:\nLat: {location.Latitude:F6}\nLon: {location.Longitude:F6}";
 
-        await Shell.Current.DisplayAlert(location.Name, details, "OK");
+        await Shell.Current.DisplayAlertAsync(location.Name, details, "OK");
     }
 
     private async Task EditLocationAsync(LocationItemViewModel locationItem)
@@ -374,7 +374,7 @@ public partial class LocationsViewModel : BaseViewModel
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlert("Error", $"Failed to navigate: {ex.Message}", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", $"Failed to navigate: {ex.Message}", "OK");
         }
     }
 
@@ -392,7 +392,7 @@ public partial class LocationsViewModel : BaseViewModel
 
             var (success, message) = await _locationService.SyncLocationsFromApiAsync();
             
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 success ? "Sync Complete" : "Sync Error",
                 message,
                 "OK");
@@ -404,7 +404,7 @@ public partial class LocationsViewModel : BaseViewModel
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlert("Error", $"Sync failed: {ex.Message}", "OK");
+            await Shell.Current.DisplayAlertAsync("Error", $"Sync failed: {ex.Message}", "OK");
         }
         finally
         {
