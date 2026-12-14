@@ -64,6 +64,8 @@ namespace MobileApp.ViewModels
         [ObservableProperty]
         private bool isRefreshing;
 
+        private bool _refreshInProgress;
+
         [ObservableProperty]
         private bool isInitialLoad = true;
 
@@ -760,7 +762,11 @@ namespace MobileApp.ViewModels
         [RelayCommand]
         private async Task RefreshAsync()
         {
-            if (IsRefreshing) return;
+            // RefreshView sets IsRefreshing=true before the command runs.
+            if (_refreshInProgress)
+                return;
+
+            _refreshInProgress = true;
             IsRefreshing = true;
             try
             {
@@ -769,6 +775,7 @@ namespace MobileApp.ViewModels
             finally
             {
                 IsRefreshing = false;
+                _refreshInProgress = false;
             }
         }
     }

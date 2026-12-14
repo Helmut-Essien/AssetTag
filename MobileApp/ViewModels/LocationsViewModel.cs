@@ -36,6 +36,8 @@ public partial class LocationsViewModel : BaseViewModel
         [ObservableProperty]
         private bool isRefreshing;
 
+        private bool _refreshInProgress;
+
         [ObservableProperty]
         private bool isInitialLoad = true;
 
@@ -418,7 +420,11 @@ public partial class LocationsViewModel : BaseViewModel
         [RelayCommand]
         private async Task RefreshAsync()
         {
-            if (IsRefreshing) return;
+            // RefreshView sets IsRefreshing=true before the command runs.
+            if (_refreshInProgress)
+                return;
+
+            _refreshInProgress = true;
             IsRefreshing = true;
             try
             {
@@ -427,6 +433,7 @@ public partial class LocationsViewModel : BaseViewModel
             finally
             {
                 IsRefreshing = false;
+                _refreshInProgress = false;
             }
         }
 }

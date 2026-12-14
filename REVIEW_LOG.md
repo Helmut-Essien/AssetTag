@@ -291,3 +291,83 @@ Did not create `.cursor/ralph/done` or other sentinels. Left pre-existing `.curs
 ### Residual notes
 
 Commit authorized: mandatory build/test PASS, lint/perf N/A, no open P0/P1. Slice + this log.
+
+## Iteration 2 — 2026-12-14
+
+### Snapshot
+
+Branch: `mobileApp`
+
+```
+ M MobileApp/ViewModels/InventoryViewModel.cs
+ M MobileApp/ViewModels/LocationsViewModel.cs
+ M MobileApp/ViewModels/MainPageViewModel.cs
+```
+
+```
+ MobileApp/ViewModels/InventoryViewModel.cs | 9 ++++++++-
+ MobileApp/ViewModels/LocationsViewModel.cs | 9 ++++++++-
+ MobileApp/ViewModels/MainPageViewModel.cs  | 8 +++++++-
+ 3 files changed, 23 insertions(+), 3 deletions(-)
+```
+
+Slice: working-tree pull-to-refresh guard on Home/Inventory/Locations. `RefreshView` sets `IsRefreshing` true before `RefreshCommand`; the old `if (IsRefreshing) return` left the spinner running.
+
+Discovery:
+
+- Repo root: `/home/helmut/Documents/My Projects/AssetTag`
+- Branch: `mobileApp` (up to date with `origin/mobileApp`)
+- Build: `dotnet build AssetTag.sln`
+- Test: `dotnet test MobileApp.Tests/MobileApp.Tests.csproj` (also `.github/workflows/mobile-tests.yml:35`)
+- Lint: none. `AGENTS.md:44` "no lint/format commands"
+- Benchmark: none defined.
+- Runtime: no DB/browser/credentials required for this VM-only slice.
+- Commit authorization: granted by this review prompt (`commit: authorized`).
+
+### Gate state
+
+| Gate | State | Command | Evidence |
+|---|---|---|---|
+| Build | PASS | `dotnet build AssetTag.sln -c Debug --verbosity minimal` | exit 0; `0 Warning(s)` `0 Error(s)` |
+| Lint | N/A | none defined | `AGENTS.md:44` |
+| Test | PASS | `dotnet test MobileApp.Tests/MobileApp.Tests.csproj --no-restore -c Debug --verbosity minimal` | `Passed!  - Failed:     0, Passed:   112, Skipped:     0, Total:   112` |
+| Performance | N/A | none | classification C; user-initiated pull-to-refresh; no harness |
+
+### Pass ledger
+
+| Pass | State | Tools | Findings | Dismissals |
+|---|---|---|---|---|
+| 1 Bugs | ran | `git diff`, Read RefreshAsync, Grep `if (IsRefreshing) return` | none remaining; original early-return bug already fixed in slice | try/finally still clears `_refreshInProgress` and `IsRefreshing` |
+| 2 Edges | ran | Read RefreshAsync + LoadAssetsAsync | none in-slice | concurrent pull: second `_refreshInProgress` return leaves first finally to stop spinner |
+| 3 Security | ran | Grep ViewModels for password/secret | none | only `CancellationToken` / existing token-validation paths, not changed by this slice |
+| 4 Senior | ran | Read tests, mobile-tests.yml, LoadAssets MainThread | P4 no new RefreshCommand tests | perf class C; tests would hang on `MainThread.InvokeOnMainThreadAsync` |
+| 5 UI | ran | Read MainPage/Inventory/Locations RefreshView XAML | none | XAML unchanged; `IsRefreshing` still dedicated (not `IsBusy`) |
+
+### Findings
+
+Fixed (pre-review slice; no extra code in this iteration):
+
+- P1 `MobileApp/ViewModels/MainPageViewModel.cs:290` (pre-fix) `"if (IsRefreshing) return;"` — RefreshView two-way binding already set `IsRefreshing` true, so RefreshCommand returned without `finally`. Now `_refreshInProgress` at `MainPageViewModel.cs:293-305`.
+- P1 `MobileApp/ViewModels/InventoryViewModel.cs:763` (pre-fix) same pattern; now `InventoryViewModel.cs:766-778`.
+- P1 `MobileApp/ViewModels/LocationsViewModel.cs:421` (pre-fix) same pattern; now `LocationsViewModel.cs:424-436`.
+
+Dismissed:
+
+- Re-entrancy via `_refreshInProgress` vs CommunityToolkit `AsyncRelayCommand` default `AllowConcurrentExecutions=false`: extra flag is still required because `IsRefreshing` is not a safe in-flight signal. Evidence: `git diff` replacing `if (IsRefreshing) return`.
+- Inventory `LoadAssetsAsync` still fire-and-forgets token validation (`InventoryViewModel.cs:183-193`). Out of this slice; RefreshCommand only swapped the guard.
+
+Open:
+
+- P4 No unit test that `RefreshCommand` clears `IsRefreshing` when it starts true. `LoadDashboardDataAsync` / `LoadAssetsAsync` / `LoadLocationsAsync` call `MainThread.InvokeOnMainThreadAsync`, which hangs in `MobileApp.Tests` without a dispatcher. Existing tests do not cover RefreshCommand (`Grep` in `MobileApp.Tests` for `IsRefreshing` / `RefreshAsync`: no matches).
+
+Out of scope:
+
+- `AGENTS.md:44` still says there are no test projects; `MobileApp.Tests` exists and is used by CI.
+
+### Teardown
+
+Removed leftover empty sentinel `.cursor/ralph/done` (pre-existing, not created this run; review protocol requires no sentinel left). Did not create scratchpad or other loop files. No `/tmp` artifacts.
+
+### Residual notes
+
+Commit authorized: build/test PASS, lint/perf N/A, no open P0/P1. Include slice ViewModels + this log. Unpushed.

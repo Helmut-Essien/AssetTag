@@ -48,6 +48,7 @@ namespace MobileApp.ViewModels
         private bool isRefreshing;
 
         private bool _isInitialLoad = true;
+        private bool _refreshInProgress;
 
         public MainPageViewModel(
             IServiceProvider serviceProvider,
@@ -287,8 +288,12 @@ namespace MobileApp.ViewModels
         [RelayCommand]
         private async Task RefreshAsync()
         {
-            if (IsRefreshing) return;
+            // RefreshView sets IsRefreshing=true via TwoWay binding before the command
+            // runs. Do not treat that as "work already in progress" or the spinner never stops.
+            if (_refreshInProgress)
+                return;
 
+            _refreshInProgress = true;
             IsRefreshing = true;
             try
             {
@@ -297,6 +302,7 @@ namespace MobileApp.ViewModels
             finally
             {
                 IsRefreshing = false;
+                _refreshInProgress = false;
             }
         }
 
